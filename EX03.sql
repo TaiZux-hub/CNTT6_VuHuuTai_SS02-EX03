@@ -1,0 +1,22 @@
+CREATE DATABASE shop;
+USE shop;
+
+CREATE TABLE CUSTOMERS (
+    CustomerID INT PRIMARY KEY AUTO_INCREMENT,
+    FullName VARCHAR(100) NOT NULL
+);
+
+CREATE TABLE ORDERS (
+    OrderID INT PRIMARY KEY AUTO_INCREMENT,
+    OrderDate DATETIME DEFAULT CURRENT_TIMESTAMP,
+    TotalAmount DECIMAL(10,2) CHECK (TotalAmount >= 0),
+    CustomerID INT,
+    
+    FOREIGN KEY (CustomerID) REFERENCES CUSTOMERS(CustomerID)
+);
+
+
+--  OrderID  INT  PRIMARY KEY, AUTO_INCREMENT Mã đơn 
+--  OrderDate  DATETIME  NOT NULL, DEFAULT CURRENT_TIMESTAMP Ngày đặt (tự lấy hiện tại)
+--  TotalAmount  DECIMAL(10,2) NOT NULL, CHECK >= 0 Tổng tiền    
+-- CustomerID INT NOT NULL, FOREIGN KEY Liên kết khách hàng        
